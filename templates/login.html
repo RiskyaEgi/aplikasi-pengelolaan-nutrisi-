@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | AI Nutrisi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            height:100vh;
+            background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+        }
+
+        /* Animated background bubbles */
+        .circle{
+            position:absolute;
+            border-radius:50%;
+            background:rgba(255,255,255,0.08);
+            animation: float 12s infinite ease-in-out;
+        }
+        .circle:nth-child(1){width:200px;height:200px;top:10%;left:15%;}
+        .circle:nth-child(2){width:300px;height:300px;bottom:15%;right:10%;animation-delay:3s;}
+        .circle:nth-child(3){width:120px;height:120px;bottom:30%;left:30%;animation-delay:6s;}
+
+        @keyframes float{
+            0%,100%{transform:translateY(0);}
+            50%{transform:translateY(-30px);}
+        }
+
+        .login-card{
+            width:380px;
+            padding:35px;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(15px);
+            border-radius:20px;
+            box-shadow:0 20px 40px rgba(0,0,0,0.3);
+            color:white;
+            z-index:10;
+        }
+
+        .login-card h2{
+            text-align:center;
+            margin-bottom:10px;
+            font-weight:600;
+        }
+
+        .login-card p{
+            text-align:center;
+            font-size:14px;
+            opacity:0.85;
+            margin-bottom:25px;
+        }
+
+        .input-group{
+            margin-bottom:15px;
+        }
+
+        .input-group input{
+            width:100%;
+            padding:12px 15px;
+            border:none;
+            border-radius:12px;
+            outline:none;
+            background:rgba(255,255,255,0.85);
+            font-size:14px;
+        }
+
+        .btn-login{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:14px;
+            background:linear-gradient(135deg,#2563eb,#1e40af);
+            color:white;
+            font-size:15px;
+            font-weight:600;
+            cursor:pointer;
+            margin-top:10px;
+            transition:.3s;
+        }
+
+        .btn-login:hover{
+            transform:translateY(-2px);
+            box-shadow:0 10px 20px rgba(37,99,235,0.4);
+        }
+
+        .footer-text{
+            text-align:center;
+            font-size:12px;
+            margin-top:20px;
+            opacity:.7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- background animation -->
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    <!-- login box -->
+    <form class="login-card" method="POST">
+        <h2>🤖 AI Nutrisi</h2>
+        <p>Masuk untuk mengakses asisten nutrisi cerdas</p>
+
+        <div class="input-group">
+            <input type="text" name="username" placeholder="Username" required>
+        </div>
+
+        <div class="input-group">
+            <input type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <button class="btn-login" type="submit">Masuk ke Dashboard</button>
+
+        <div class="footer-text">
+            © 2026 AI Nutrisi Indonesia
+        </div>
+    </form>
+
+</body>
+</html>

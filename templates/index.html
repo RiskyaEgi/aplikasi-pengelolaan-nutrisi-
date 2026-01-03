@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>NutriBudget 🍱</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#6f4e37;
+  --secondary:#a47148;
+  --text:#1f2937;
+  --muted:#6b7280;
+}
+
+*{box-sizing:border-box}
+body{
+  font-family:Poppins, sans-serif;
+  background:linear-gradient(135deg,#fdf6ee,#f3e7d9);
+  margin:0;
+  color:var(--text);
+}
+
+/* HEADER */
+.header-bar{
+  background:linear-gradient(135deg,#6f4e37,#a47148);
+  color:white;
+  padding:24px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.header-bar h2{margin:0;font-weight:600}
+.header-bar p{margin:4px 0 0;opacity:.9}
+
+.logout-btn{
+  text-decoration:none;
+  padding:10px 18px;
+  background:rgba(255,255,255,0.25);
+  border-radius:14px;
+  color:white;
+  font-weight:600;
+  transition:.3s;
+}
+.logout-btn:hover{
+  background:#ef4444;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+}
+
+/* LAYOUT */
+.container{
+  display:grid;
+  grid-template-columns:320px 1fr 340px;
+  gap:20px;
+  padding:24px;
+}
+@media(max-width:1100px){
+  .container{grid-template-columns:1fr}
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.95);
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+.card h3{margin-top:0;margin-bottom:14px}
+
+/* FORM */
+input,select{
+  width:100%;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid #e5e7eb;
+  margin-bottom:12px;
+  font-size:14px;
+}
+input:focus,select:focus{
+  outline:none;
+  border-color:var(--secondary);
+}
+
+.tooltip{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:4px;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--secondary),var(--primary));
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:.25s;
+}
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+/* MODE */
+.mode{
+  display:flex;
+  gap:8px;
+  margin-bottom:12px;
+}
+.mode button{
+  flex:1;
+  background:#e5e7eb;
+  color:#374151;
+}
+.mode .active{
+  background:linear-gradient(135deg,var(--secondary),var(--primary));
+  color:white;
+}
+
+/* PLAN */
+.day{
+  background:#f9fafb;
+  border-radius:14px;
+  padding:12px;
+  margin-bottom:12px;
+  font-size:14px;
+}
+
+/* CHAT */
+.chat{
+  height:300px;
+  overflow:auto;
+  padding:10px;
+  background:#f9fafb;
+  border-radius:14px;
+  border:1px solid #e5e7eb;
+}
+.bubble{
+  max-width:85%;
+  margin:8px 0;
+  padding:10px 12px;
+  border-radius:14px;
+  font-size:14px;
+}
+.user{
+  background:linear-gradient(135deg,var(--secondary),var(--primary));
+  color:white;
+  margin-left:auto;
+  text-align:right;
+}
+.bot{
+  background:#e5e7eb;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header-bar">
+  <div>
+    <h2>🍱 NutriBudget AI</h2>
+    <p>Perencana makan pintar anak kos berbasis AI</p>
+  </div>
+  <a href="/logout" class="logout-btn">Logout</a>
+</header>
+
+<div class="container">
+
+<!-- PROFIL -->
+<div class="card">
+  <h3>👤 Profil Kamu</h3>
+
+  <div class="tooltip">Umur</div>
+  <input id="age" type="number" value="21">
+
+  <div class="tooltip">Jenis kelamin</div>
+  <select id="gender">
+    <option value="male">Laki-laki</option>
+    <option value="female">Perempuan</option>
+  </select>
+
+  <div class="tooltip">Berat badan (kg)</div>
+  <input id="weight" type="number" value="60">
+
+  <div class="tooltip">Tinggi badan (cm)</div>
+  <input id="height" type="number" value="170">
+
+  <div class="tooltip">Aktivitas harian</div>
+  <select id="activity">
+    <option value="sedentary">Rebahan</option>
+    <option value="light">Ringan</option>
+    <option value="moderate">Aktif</option>
+    <option value="high">Sibuk</option>
+  </select>
+
+  <div class="tooltip">Budget mingguan</div>
+  <input id="budget" type="number" value="250000">
+
+  <div class="tooltip">Mode makan</div>
+  <div class="mode">
+    <button onclick="setMode('survive',this)">Survive</button>
+    <button onclick="setMode('hemat',this)" class="active">Hemat</button>
+    <button onclick="setMode('fitness',this)">Fitness</button>
+  </div>
+
+  <button onclick="generate()">Buat Rencana</button>
+</div>
+
+<!-- PLAN + PREMIUM -->
+<div class="card">
+  <h3>📊 Rencana Makan</h3>
+
+  {% if user.is_premium %}
+    <div style="color:green;font-weight:600;margin-bottom:8px;">
+      ⭐ PREMIUM USER
+    </div>
+
+    <button onclick="alert('Export PDF premium (coming soon)')"
+            style="margin-bottom:12px;">
+      Export PDF
+    </button>
+  {% else %}
+    <div style="color:red;font-weight:600;margin-bottom:6px;">
+      🔒 Kamu masih FREE
+    </div>
+    <div style="font-size:13px;color:#555;margin-bottom:12px;">
+      Upgrade ke Premium untuk membuka fitur lanjutan
+    </div>
+
+    <form method="POST" action="/upgrade-premium">
+      <button type="submit" style="background:#16a34a;">
+        Upgrade ke Premium
+      </button>
+    </form>
+  {% endif %}
+
+  <div id="needs"></div>
+  <div id="plan"></div>
+  <div id="summary"></div>
+</div>
+
+<!-- CHAT -->
+<div class="card">
+  <h3>🤖 Chat NutriBox</h3>
+  <div id="chat" class="chat"></div>
+  <input id="msg" placeholder="Tanya nutrisi, menu, atau budget...">
+  <button onclick="sendChat()">Kirim</button>
+</div>
+
+</div>
+
+<!-- SCRIPT ASLI (TIDAK DIUBAH) -->
+<script>
+let mode="hemat";
+
+function setMode(m,el){
+mode=m;
+document.querySelectorAll('.mode button').forEach(b=>b.classList.remove('active'));
+el.classList.add('active');
+}
+
+async function generate(){
+const payload={
+age:+age.value,
+gender:gender.value,
+weight:+weight.value,
+height:+height.value,
+activity:activity.value,
+budget:+budget.value,
+mode:mode
+};
+
+const r=await fetch("/api/meal-plan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+const d=await r.json();
+
+needs.innerHTML=`🔥 BMR ${d.needs.bmr} kcal — ${d.needs.bmr_text}<br>
+⚡ TDEE ${d.needs.tdee} kcal — ${d.needs.tdee_text}`;
+
+plan.innerHTML="";
+d.week.forEach(day=>{
+let html=`<div class="day"><b>${day.day}</b><br>`;
+day.items.forEach(i=>{
+html+=`🍱 ${i.name} — 🔥 ${i.kcal} kcal — 💸 Rp ${i.price}<br>`;
+});
+html+=`<b>Total:</b> 🔥 ${day.total_kcal} | 💸 Rp ${day.total_price}</div>`;
+plan.innerHTML+=html;
+});
+
+summary.innerHTML=`<hr>💰 Total Mingguan: Rp ${d.total_week}<br>🪙 Sisa Budget: Rp ${d.sisa}`;
+}
+
+async function sendChat(){
+const text=msg.value;
+if(!text) return;
+chat.innerHTML+=`<div class="bubble user">${text}</div>`;
+msg.value="";
+const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({msg:text})});
+const j=await r.json();
+chat.innerHTML+=`<div class="bubble bot">${j.reply}</div>`;
+chat.scrollTop=chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>

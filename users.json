@@ -1,0 +1,18 @@
+{
+  "users": [
+    {
+      "id": "ee767927-c7de-4c0d-bd0b-c282688ac978",
+      "username": "admin",
+      "password": "admin123",
+      "premium": true,
+      "premium_expires": "2026-01-08T06:29:09.626139"
+    },
+    {
+      "id": "626f4f54-ed5b-4184-bf55-204d5b50d1f2",
+      "username": "admin2",
+      "password": "admin123",
+      "premium": false,
+      "premium_expires": null
+    }
+  ]
+}

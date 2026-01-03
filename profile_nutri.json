@@ -1,0 +1,9 @@
+{
+  "age": 25,
+  "gender": "male",
+  "weight": 60,
+  "height": 170,
+  "activity": "moderate",
+  "budget_weekly": 100000,
+  "mode": "hemat"
+}
